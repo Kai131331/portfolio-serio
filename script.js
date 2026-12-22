@@ -109,6 +109,10 @@ const glow = document.getElementById('glow');
     { title:'SynekFPS', type:'strony', image:'assets/synekfps.png', url:'https://synekfps.vercel.app' },
     { title:'Apple iPad (Figma)', type:'grafiki', image:'assets/apple ipad.png' },
     { title:'Miniaturka Grafa', type:'grafiki', image:'assets/miniaturka graf.png' },
+    { title:'DogPhoto', type: 'grafiki', image:'assets/dogphoto.png' },
+    { title:'Miniaturka o Lamine Yamal', type:'grafiki', image:'assets/miniaturka-yamal.png' },
+    { title:'Miniaturka - skrót meczu TVP Sport', type: 'grafiki', image:'assets/miniaturka-tvp-sport.png' },
+    
   ];
 
   const PAGE_SIZE = 6; // ile kafelków widać naraz
