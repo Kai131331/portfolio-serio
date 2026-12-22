@@ -100,3 +100,67 @@ const glow = document.getElementById('glow');
   document.addEventListener('keydown', (event)=>{
     if(event.key === 'Escape' && !imageModal.hidden) closeImagePreview();
   });
+
+  // ===== Galeria: wszystkie projekty =====
+  // Nowy projekt = nowa linijka na tej liście.
+  // type: 'strony' albo 'grafiki'. url (opcjonalnie) = link otwierany w nowej karcie.
+  const projects = [
+    { title:'CloudRP', type:'strony', image:'assets/cloudrp.jpg' },
+    { title:'SynekFPS', type:'strony', image:'assets/synekfps.png', url:'https://synekfps.vercel.app' },
+    { title:'Apple iPad (Figma)', type:'grafiki', image:'assets/apple ipad.png' },
+    { title:'Miniaturka Grafa', type:'grafiki', image:'assets/miniaturka graf.png' },
+  ];
+
+  const PAGE_SIZE = 6; // ile kafelków widać naraz
+  const grid = document.getElementById('g-grid');
+  const moreButton = document.getElementById('g-more');
+  const filterButtons = document.querySelectorAll('.g-filters button');
+  let filter = 'all';
+  let visible = PAGE_SIZE;
+
+  function createTile(project){
+    const tile = document.createElement(project.url ? 'a' : 'button');
+    tile.className = 'g-tile';
+    if(project.url){
+      tile.href = project.url;
+      tile.target = '_blank';
+      tile.rel = 'noopener noreferrer';
+    } else {
+      tile.type = 'button';
+      tile.dataset.image = project.image;
+      tile.dataset.imageAlt = project.title;
+      tile.addEventListener('click', ()=>openImagePreview(tile));
+    }
+    const img = document.createElement('img');
+    img.src = project.image;
+    img.alt = '';
+    img.loading = 'lazy';
+    const name = document.createElement('span');
+    name.textContent = project.url ? project.title + ' (otwórz stronę)' : project.title;
+    tile.append(img, name);
+    return tile;
+  }
+
+  function renderGallery(){
+    const list = projects.filter((p)=>filter === 'all' || p.type === filter);
+    grid.replaceChildren(...list.slice(0, visible).map(createTile));
+    moreButton.hidden = visible >= list.length;
+  }
+
+  filterButtons.forEach((button)=>{
+    button.addEventListener('click', ()=>{
+      filter = button.dataset.filter;
+      visible = PAGE_SIZE;
+      filterButtons.forEach((b)=>b.setAttribute('aria-pressed', String(b === button)));
+      renderGallery();
+    });
+  });
+
+  moreButton.addEventListener('click', ()=>{
+    const firstNew = visible;
+    visible += PAGE_SIZE;
+    renderGallery();
+    grid.children[firstNew]?.focus();
+  });
+
+  renderGallery();

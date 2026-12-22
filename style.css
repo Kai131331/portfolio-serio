@@ -158,3 +158,27 @@
   #proj-card-link {
     text-decoration: none;
   }
+
+  /* Galeria: wszystkie projekty */
+  .g-all-link{display:inline-block; margin-top:28px; color:var(--red-1); font-size:14px;}
+  .g-filters{display:flex; flex-wrap:wrap; gap:10px; margin-top:32px;}
+  .g-filters button,.g-more{
+    font:inherit; font-size:13px; padding:10px 18px; border:1px solid var(--line);
+    background:transparent; color:var(--muted); cursor:pointer;
+  }
+  .g-filters button:hover,.g-more:hover{color:var(--ink); border-color:var(--red-1);}
+  .g-filters button[aria-pressed="true"]{background:var(--red-2); border-color:var(--red-1); color:var(--ink);}
+  .g-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:24px;}
+  @media(max-width:760px){.g-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:480px){.g-grid{grid-template-columns:1fr;}}
+  .g-tile{
+    display:block; padding:0; border:1px solid var(--line); background:var(--bg-2);
+    color:var(--ink); font:inherit; text-align:left; text-decoration:none; cursor:pointer;
+  }
+  button.g-tile{cursor:zoom-in;}
+  .g-tile img{display:block; width:100%; aspect-ratio:4/3; object-fit:cover; opacity:.75; transition:opacity .3s;}
+  .g-tile span{display:block; padding:12px 14px; font-size:14px;}
+  .g-tile:hover,.g-tile:focus-visible{border-color:var(--red-1);}
+  .g-tile:hover img,.g-tile:focus-visible img{opacity:1;}
+  .g-more{display:block; margin:28px auto 0;}
+  .g-more[hidden]{display:none;}
