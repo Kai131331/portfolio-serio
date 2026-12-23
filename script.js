@@ -101,9 +101,6 @@ const glow = document.getElementById('glow');
     if(event.key === 'Escape' && !imageModal.hidden) closeImagePreview();
   });
 
-  // ===== Galeria: wszystkie projekty =====
-  // Nowy projekt = nowa linijka na tej liście.
-  // type: 'strony' albo 'grafiki'. url (opcjonalnie) = link otwierany w nowej karcie.
   const projects = [
     { title:'CloudRP', type:'strony', image:'assets/cloudrp.jpg' },
     { title:'SynekFPS', type:'strony', image:'assets/synekfps.png', url:'https://synekfps.vercel.app' },
@@ -168,3 +165,22 @@ const glow = document.getElementById('glow');
   });
 
   renderGallery();
+
+  const navToggle = document.querySelector('.nav-toggle');
+  const navMenu = document.getElementById('nav-menu');
+
+  function setMenu(open){
+    navMenu.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  navToggle.addEventListener('click', ()=>setMenu(!navMenu.classList.contains('is-open')));
+  navMenu.addEventListener('click', (event)=>{
+    if(event.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('click', (event)=>{
+    if(!event.target.closest('nav')) setMenu(false);
+  });
+  document.addEventListener('keydown', (event)=>{
+    if(event.key === 'Escape') setMenu(false);
+  });

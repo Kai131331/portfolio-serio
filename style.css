@@ -159,7 +159,7 @@
     text-decoration: none;
   }
 
-  /* Galeria: wszystkie projekty */
+
   .g-all-link{display:inline-block; margin-top:28px; color:var(--red-1); font-size:14px;}
   .g-filters{display:flex; flex-wrap:wrap; gap:10px; margin-top:32px;}
   .g-filters button,.g-more{
@@ -182,3 +182,27 @@
   .g-tile:hover img,.g-tile:focus-visible img{opacity:1;}
   .g-more{display:block; margin:28px auto 0;}
   .g-more[hidden]{display:none;}
+
+  /* Navbar */
+  .nav-toggle{display:none;}
+  html{scroll-padding-top:calc(105px + env(safe-area-inset-top,0px));}
+  @media(max-width:700px){
+    html{scroll-padding-top:calc(69px + env(safe-area-inset-top,0px));}
+    nav{padding:12px 0;}
+    .logo img{height:44px; max-width:112px;}
+    .nav-toggle{
+      display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5px;
+      width:44px; height:44px; padding:0; border:1px solid var(--line); background:transparent; cursor:pointer;
+    }
+    .nav-toggle span{width:20px; height:2px; background:var(--ink); transition:transform .2s, opacity .2s;}
+    .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+    .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    nav ul{
+      display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0;
+      background:var(--bg); border-bottom:1px solid var(--line);
+      max-height:calc(100dvh - 80px); overflow-y:auto;
+    }
+    nav ul.is-open{display:flex;}
+    nav ul a{display:block; padding:15px 20px; font-size:16px; border-top:1px solid var(--line);}
+  }
