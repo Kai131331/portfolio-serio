@@ -105,12 +105,14 @@ const glow = document.getElementById('glow');
     { title:'CloudRP', type:'strony', image:'assets/cloudrp.jpg' },
     { title:'SynekFPS', type:'strony', image:'assets/synekfps.png', url:'https://synekfps.vercel.app' },
     { title:'Apple iPad (Figma)', type:'grafiki', image:'assets/apple ipad.png' },
-    { title:'Miniaturka Grafa', type:'grafiki', image:'assets/miniaturka graf.png' },
+    { title:'Miniaturka Grafa', titleEn:'Graf thumbnail', type:'grafiki', image:'assets/miniaturka graf.png' },
     { title:'DogPhoto', type: 'grafiki', image:'assets/dogphoto.png' },
-    { title:'Miniaturka o Lamine Yamal', type:'grafiki', image:'assets/miniaturka-yamal.png' },
-    { title:'Miniaturka - skrót meczu TVP Sport', type: 'grafiki', image:'assets/miniaturka-tvp-sport.png' },
+    { title:'Miniaturka o Lamine Yamal', titleEn:'Lamine Yamal thumbnail', type:'grafiki', image:'assets/miniaturka-yamal.png' },
+    { title:'Miniaturka - skrót meczu TVP Sport', titleEn:'Thumbnail - TVP Sport match highlights', type: 'grafiki', image:'assets/miniaturka-tvp-sport.png' },
     
   ];
+
+  let lang = 'pl'; // domyślnie polski
 
   const PAGE_SIZE = 6; // ile kafelków widać naraz
   const grid = document.getElementById('g-grid');
@@ -137,7 +139,10 @@ const glow = document.getElementById('glow');
     img.alt = '';
     img.loading = 'lazy';
     const name = document.createElement('span');
-    name.textContent = project.url ? project.title + ' (otwórz stronę)' : project.title;
+    const title = lang === 'en' ? (project.titleEn || project.title) : project.title;
+    const hint = lang === 'en' ? ' (visit website)' : ' (otwórz stronę)';
+    name.textContent = project.url ? title + hint : title;
+    if(!project.url) tile.dataset.imageAlt = title;
     tile.append(img, name);
     return tile;
   }
@@ -184,3 +189,36 @@ const glow = document.getElementById('glow');
   document.addEventListener('keydown', (event)=>{
     if(event.key === 'Escape') setMenu(false);
   });
+
+
+  // ===== Wybór języka =====
+  // Polski tekst jest w HTML, angielski w atrybutach data-en.
+  const langButtons = document.querySelectorAll('.lang-switch button');
+  const titles = { pl: document.title, en: 'Kuuba - Developer, Web Creator and Graphic Designer' };
+
+  function setLanguage(next){
+    lang = next;
+    document.documentElement.lang = lang;
+    document.title = titles[lang];
+    document.querySelectorAll('*').forEach((el)=>{
+      if(el.dataset.en !== undefined){
+        el.dataset.pl ??= el.textContent;
+        el.textContent = lang === 'en' ? el.dataset.en : el.dataset.pl;
+      }
+      ['aria-label','alt','title','data-image-alt'].forEach((attr)=>{
+        const english = el.getAttribute('data-en-' + attr);
+        if(english === null) return;
+        if(!el.hasAttribute('data-pl-' + attr)) el.setAttribute('data-pl-' + attr, el.getAttribute(attr));
+        el.setAttribute(attr, lang === 'en' ? english : el.getAttribute('data-pl-' + attr));
+      });
+    });
+    langButtons.forEach((b)=>b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    renderGallery();
+    try{ localStorage.setItem('lang', lang); }catch(e){}
+  }
+
+  langButtons.forEach((b)=>b.addEventListener('click', ()=>setLanguage(b.dataset.lang)));
+
+  let savedLang;
+  try{ savedLang = localStorage.getItem('lang'); }catch(e){}
+  if(savedLang === 'en') setLanguage('en');

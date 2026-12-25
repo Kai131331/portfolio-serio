@@ -17,41 +17,45 @@
     <div class="logo"><img src="assets/logo-kuuba-biale-beztla.png" alt="Kuuba Logo"></div>
     <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu"><span></span><span></span><span></span></button>
     <ul id="nav-menu">
-      <li><a href="#focus">Czym się zajmuję</a></li>
-      <li><a href="#projekty">Projekty</a></li>
-      <li><a href="#o-mnie">O mnie</a></li>
-      <li><a href="#jezyki">Narzędzia</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
+      <li><a href="#focus" data-en="What I do">Czym się zajmuję</a></li>
+      <li><a href="#projekty" data-en="Projects">Projekty</a></li>
+      <li><a href="#o-mnie" data-en="About me">O mnie</a></li>
+      <li><a href="#jezyki" data-en="Tools">Narzędzia</a></li>
+      <li><a href="#kontakt" data-en="Contact">Kontakt</a></li>
     </ul>
+    <div class="lang-switch" role="group" aria-label="Język / Language">
+      <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </div>
 </nav>
 
 <section class="hero" id="hero">
   <div class="hero-glow" id="glow"></div>
   <div class="hero-content wrap">
-    <p class="eyebrow">Programista / twórca stron / twórca grafik</p>
+    <p class="eyebrow" data-en="Developer / web creator / graphic designer">Programista / twórca stron / twórca grafik</p>
     <h1>Kuuba</h1>
-    <p class="sub">Buduję strony, aplikacje, oraz tworzę grafiki które działają szybko i wyglądają tak, jak powinny.</p>
-    <div class="scroll-hint">przewiń w dół ↓</div>
+    <p class="sub" data-en="I build websites and apps, and create graphics that work fast and look the way they should.">Buduję strony, aplikacje, oraz tworzę grafiki które działają szybko i wyglądają tak, jak powinny.</p>
+    <div class="scroll-hint" data-en="scroll down ↓">przewiń w dół ↓</div>
   </div>
 </section>
 
 <section id="focus">
   <div class="wrap">
-    <p class="kicker">Czym się zajmuję</p>
-    <h2 class="sec-title">Od pomysłu po działający produkt.</h2>
+    <p class="kicker" data-en="What I do">Czym się zajmuję</p>
+    <h2 class="sec-title" data-en="From idea to working product.">Od pomysłu po działający produkt.</h2>
     <div class="focus-grid">
       <div class="focus-item">
         <h3>Front-end</h3>
-        <p>Interfejsy budowane w HTML, CSS i JavaScript — responsywne, lekkie i przyjemne w obsłudze.</p>
+        <p data-en="Interfaces built with HTML, CSS and JavaScript — responsive, lightweight and pleasant to use.">Interfejsy budowane w HTML, CSS i JavaScript — responsywne, lekkie i przyjemne w obsłudze.</p>
       </div>
       <div class="focus-item">
         <h3>Back-end</h3>
-        <p>Logika aplikacji, przetwarzanie danych i skrypty w Pythonie, które robią to, co trzeba.</p>
+        <p data-en="Application logic, data processing and Python scripts that get the job done.">Logika aplikacji, przetwarzanie danych i skrypty w Pythonie, które robią to, co trzeba.</p>
       </div>
       <div class="focus-item">
-        <h3>Detale</h3>
-        <p>Dbam o animacje, dostępność i drobiazgi, które sprawiają, że strona wygląda dopracowanie.</p>
+        <h3 data-en="Details">Detale</h3>
+        <p data-en="I take care of animations, accessibility and the little things that make a site feel polished.">Dbam o animacje, dostępność i drobiazgi, które sprawiają, że strona wygląda dopracowanie.</p>
       </div>
     </div>
   </div>
@@ -59,77 +63,77 @@
 
 <section id="projekty">
   <div class="wrap">
-    <p class="kicker">Wybrane realizacje (nie wszystkie)</p>
-    <h2 class="sec-title">Projekty</h2>
+    <p class="kicker" data-en="Selected work (not everything)">Wybrane realizacje (nie wszystkie)</p>
+    <h2 class="sec-title" data-en="Projects">Projekty</h2>
     <div class="proj-grid">
 
-      <div class="proj-card proj-card--preview" tabindex="0" role="button" aria-label="Otwórz pełny podgląd projektu CloudRP" data-image="assets/cloudrp.jpg" data-image-alt="CloudRP - strona główna">
-        <div class="thumb"><img src="assets/cloudrp.jpg" alt="CloudRP - strona główna"><div class="thumb-fade"></div></div>
+      <div class="proj-card proj-card--preview" tabindex="0" role="button" aria-label="Otwórz pełny podgląd projektu CloudRP" data-en-aria-label="Open full preview of CloudRP" data-image="assets/cloudrp.jpg" data-image-alt="CloudRP - strona główna" data-en-data-image-alt="CloudRP - home page">
+        <div class="thumb"><img src="assets/cloudrp.jpg" alt="CloudRP - strona główna" data-en-alt="CloudRP - home page"><div class="thumb-fade"></div></div>
         <div class="info">
           <h3>CloudRP</h3>
-          <p>Strona główna serwera FiveM RP — jedna z moich pierwszych stron internetowych.</p>
-          <span class="preview-hint">Kliknij, aby zobaczyć pełny podgląd</span>
+          <p data-en="Home page for a FiveM RP server — one of my first websites.">Strona główna serwera FiveM RP — jedna z moich pierwszych stron internetowych.</p>
+          <span class="preview-hint" data-en="Click to see the full preview">Kliknij, aby zobaczyć pełny podgląd</span>
         </div>
       </div>
 
-      <div class="proj-card proj-card--preview" tabindex="0" role="button" aria-label="Otwórz pełny podgląd projektu Apple iPad" data-image="assets/apple ipad.png" data-image-alt="Apple iPad - strona do zamówienia">
-        <div class="thumb"><img src="assets/apple ipad.png" alt="Apple iPad - strona do zamówienia"><div class="thumb-fade"></div></div>
+      <div class="proj-card proj-card--preview" tabindex="0" role="button" aria-label="Otwórz pełny podgląd projektu Apple iPad" data-en-aria-label="Open full preview of Apple iPad" data-image="assets/apple ipad.png" data-image-alt="Apple iPad - strona do zamówienia" data-en-data-image-alt="Apple iPad - order page">
+        <div class="thumb"><img src="assets/apple ipad.png" alt="Apple iPad - strona do zamówienia" data-en-alt="Apple iPad - order page"><div class="thumb-fade"></div></div>
         <div class="info">
-          <h3>Apple iPad - odwzorowanie prawdziwej strony w Figmie</h3>
-          <p>Odwzorowanie prawdziwej strony internetowej Apple do zakupu iPada.</p>
-          <span class="preview-hint">Kliknij, aby zobaczyć pełny podgląd</span>
+          <h3 data-en="Apple iPad - a real website recreated in Figma">Apple iPad - odwzorowanie prawdziwej strony w Figmie</h3>
+          <p data-en="A recreation of Apple’s real iPad purchase page.">Odwzorowanie prawdziwej strony internetowej Apple do zakupu iPada.</p>
+          <span class="preview-hint" data-en="Click to see the full preview">Kliknij, aby zobaczyć pełny podgląd</span>
         </div>
       </div>
 
-      <div class="proj-card proj-card--external" tabindex="0" role="button" aria-label="Przejdź na stronę internetową SynekFPS w nowej karcie" data-external-url="https://synekfps.vercel.app">
-        <div class="thumb"><img src="assets/synekfps.png" alt="Strona dla streamera SynekFPS"><div class="thumb-fade"></div></div>
+      <div class="proj-card proj-card--external" tabindex="0" role="button" aria-label="Przejdź na stronę internetową SynekFPS w nowej karcie" data-en-aria-label="Open the SynekFPS website in a new tab" data-external-url="https://synekfps.vercel.app">
+        <div class="thumb"><img src="assets/synekfps.png" alt="Strona dla streamera SynekFPS" data-en-alt="Website for the streamer SynekFPS"><div class="thumb-fade"></div></div>
         <div class="info">
-          <h3>Strona dla streamera SynekFPS</h3>
-          <p>Projekt strony dla streamera SynekFPS</p>
-          <span class="preview-hint">Kliknij, aby przejść do strony</span>
+          <h3 data-en="Website for the streamer SynekFPS">Strona dla streamera SynekFPS</h3>
+          <p data-en="A website project for the streamer SynekFPS">Projekt strony dla streamera SynekFPS</p>
+          <span class="preview-hint" data-en="Click to visit the website">Kliknij, aby przejść do strony</span>
         </div>
       </div>
 
-      <div class="proj-card proj-card--preview" tabindex="0" role="button" aria-label="Otwórz pełny podgląd projektu Graf" data-image="assets/miniaturka graf.png" data-image-alt="Graf - odwzorowanie miniaturki">
-        <div class="thumb"><img src="assets/miniaturka graf.png" alt="Graf - odwzorowanie miniaturki"><div class="thumb-fade"></div></div>
+      <div class="proj-card proj-card--preview" tabindex="0" role="button" aria-label="Otwórz pełny podgląd projektu Graf" data-en-aria-label="Open full preview of Graf" data-image="assets/miniaturka graf.png" data-image-alt="Graf - odwzorowanie miniaturki" data-en-data-image-alt="Graf - thumbnail recreation">
+        <div class="thumb"><img src="assets/miniaturka graf.png" alt="Graf - odwzorowanie miniaturki" data-en-alt="Graf - thumbnail recreation"><div class="thumb-fade"></div></div>
         <div class="info">
-          <h3>Graf - odwzorowanie miniaturki</h3>
-          <p>Projekt odwzorowania miniaturki Grafa na YouTube</p>
-          <span class="preview-hint">Kliknij, aby zobaczyć pełny podgląd</span>
+          <h3 data-en="Graf - thumbnail recreation">Graf - odwzorowanie miniaturki</h3>
+          <p data-en="A recreation of one of Graf’s YouTube thumbnails">Projekt odwzorowania miniaturki Grafa na YouTube</p>
+          <span class="preview-hint" data-en="Click to see the full preview">Kliknij, aby zobaczyć pełny podgląd</span>
         </div>
       </div>
 
     </div>
-    <a class="g-all-link" href="#wszystkie-projekty">Zobacz wszystkie projekty</a>
+    <a class="g-all-link" href="#wszystkie-projekty" data-en="See all projects">Zobacz wszystkie projekty</a>
   </div>
 </section>
 
-<div class="image-modal" id="image-modal" role="dialog" aria-modal="true" aria-label="Pełny podgląd projektu" hidden>
-  <button class="image-modal__close" type="button" aria-label="Zamknij podgląd">&times;</button>
+<div class="image-modal" id="image-modal" role="dialog" aria-modal="true" aria-label="Pełny podgląd projektu" data-en-aria-label="Full project preview" hidden>
+  <button class="image-modal__close" type="button" aria-label="Zamknij podgląd" data-en-aria-label="Close preview">&times;</button>
   <img class="image-modal__image" id="image-modal-image" alt="">
 </div>
 
 <section id="o-mnie">
   <div class="wrap">
-    <p class="kicker">Kim jestem</p>
-    <h2 class="sec-title">O mnie</h2>
+    <p class="kicker" data-en="Who I am">Kim jestem</p>
+    <h2 class="sec-title" data-en="About me">O mnie</h2>
     <div class="about">
       <div>
-        <p>Nazywam się Kuba i tworzę strony internetowe, aplikacje i grafiki. Zaczynałem od małych skryptów, dziś łączę front-end i back-end w spójne, działające projekty.</p>
-        <p>Interesuje mnie prosty, czytelny kod i interfejsy, które nie wymagają instrukcji obsługi. Lubię się uczyć nowych narzędzi i sprawdzać, jak daleko można je zabrać.</p>
+        <p data-en="My name is Kuba and I create websites, apps and graphics. I started with small scripts; today I combine front-end and back-end into coherent, working projects.">Nazywam się Kuba i tworzę strony internetowe, aplikacje i grafiki. Zaczynałem od małych skryptów, dziś łączę front-end i back-end w spójne, działające projekty.</p>
+        <p data-en="I care about simple, readable code and interfaces that need no manual. I like learning new tools and seeing how far they can go.">Interesuje mnie prosty, czytelny kod i interfejsy, które nie wymagają instrukcji obsługi. Lubię się uczyć nowych narzędzi i sprawdzać, jak daleko można je zabrać.</p>
       </div>
       <div>
         <div class="about-stat">
           <div class="num">4</div>
-          <div class="label">języki programowania na co dzień</div>
+          <div class="label" data-en="programming languages I use daily">języki programowania na co dzień</div>
         </div>
         <div class="about-stat">
           <div class="num">100%</div>
-          <div class="label">projektów w pełni responsywnych</div>
+          <div class="label" data-en="of projects fully responsive">projektów w pełni responsywnych</div>
         </div>
         <div class="about-stat">
           <div class="num">3</div>
-          <div class="label">środowiska w których tworzę grafiki</div>
+          <div class="label" data-en="tools I use to create graphics">środowiska w których tworzę grafiki</div>
         </div>
       </div>
     </div>
@@ -138,8 +142,8 @@
 
 <section id="jezyki">
   <div class="wrap">
-    <p class="kicker">Narzędzia</p>
-    <h2 class="sec-title">Technologie i Narzędzia</h2>
+    <p class="kicker" data-en="Tools">Narzędzia</p>
+    <h2 class="sec-title" data-en="Technologies and Tools">Technologie i Narzędzia</h2>
     <div class="lang-grid">
       <div class="lang-item">
         <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32"><title>html</title><path fill="#e65100" d="m4 4l2 22l10 2l10-2l2-22Zm19.72 7H11.28l.29 3h11.86l-.802 9.335L15.99 25l-6.635-1.646L8.93 19h3.02l.19 2l3.86.77l3.84-.77l.29-4H8.84L8 8h16Z"/></svg>
@@ -179,28 +183,28 @@
 
 <section id="wszystkie-projekty">
   <div class="wrap">
-    <p class="kicker">Archiwum</p>
-    <h2 class="sec-title">Wszystkie projekty</h2>
-    <div class="g-filters" role="group" aria-label="Filtruj projekty">
-      <button type="button" data-filter="all" aria-pressed="true">Wszystko</button>
-      <button type="button" data-filter="strony" aria-pressed="false">Strony</button>
-      <button type="button" data-filter="grafiki" aria-pressed="false">Grafiki i projekty UI</button>
+    <p class="kicker" data-en="Archive">Archiwum</p>
+    <h2 class="sec-title" data-en="All projects">Wszystkie projekty</h2>
+    <div class="g-filters" role="group" aria-label="Filtruj projekty" data-en-aria-label="Filter projects">
+      <button type="button" data-filter="all" aria-pressed="true" data-en="All">Wszystko</button>
+      <button type="button" data-filter="strony" aria-pressed="false" data-en="Websites">Strony</button>
+      <button type="button" data-filter="grafiki" aria-pressed="false" data-en="Graphics and UI design">Grafiki i projekty UI</button>
     </div>
     <div class="g-grid" id="g-grid"></div>
-    <button type="button" class="g-more" id="g-more" hidden>Pokaż więcej</button>
+    <button type="button" class="g-more" id="g-more" hidden data-en="Show more">Pokaż więcej</button>
   </div>
 </section>
 
 <section id="kontakt">
   <div class="wrap">
-    <p class="kicker">Napisz</p>
-    <h2 class="sec-title">Kontakt</h2>
+    <p class="kicker" data-en="Get in touch">Napisz</p>
+    <h2 class="sec-title" data-en="Contact">Kontakt</h2>
     <div class="contact-grid">
       <div class="contact-item">
         <div class="label">Email</div>
         <div class="contact-value-row">
           <a class="value" href="mailto:kuubax@proton.me">kuubax@proton.me</a>
-          <button class="copy-button" type="button" data-copy="kuubax@proton.me" aria-label="Kopiuj adres email" title="Kopiuj adres email">
+          <button class="copy-button" type="button" data-copy="kuubax@proton.me" aria-label="Kopiuj adres email" data-en-aria-label="Copy email address" title="Kopiuj adres email" data-en-title="Copy email address">
             <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 11C6 8.17157 6 6.75736 6.87868 5.87868C7.75736 5 9.17157 5 12 5H15C17.8284 5 19.2426 5 20.1213 5.87868C21 6.75736 21 8.17157 21 11V16C21 18.8284 20 20.2426 20.1213 21.1213C19.2426 22 17.8284 22 15 22H12C9.17157 22 7.75736 22 6.87868 21.1213C6 20.2426 6 16V11Z"/><path d="M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5"/></g></svg>
             <span class="copy-button__status" aria-live="polite"></span>
           </button>
@@ -210,7 +214,7 @@
         <div class="label">Discord</div>
         <div class="contact-value-row">
           <a class="value" href="https://discord.com/users/kuuba.a.">kuuba.a.</a>
-          <button class="copy-button" type="button" data-copy="kuuba.a." aria-label="Kopiuj nazwę użytkownika Discord" title="Kopiuj nazwę użytkownika Discord">
+          <button class="copy-button" type="button" data-copy="kuuba.a." aria-label="Kopiuj nazwę użytkownika Discord" data-en-aria-label="Copy Discord username" title="Kopiuj nazwę użytkownika Discord" data-en-title="Copy Discord username">
             <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 11C6 8.17157 6 6.75736 6.87868 5.87868C7.75736 5 9.17157 5 12 5H15C17.8284 5 19.2426 5 20.1213 5.87868C21 6.75736 21 8.17157 21 11V16C21 18.8284 20 20.2426 20.1213 21.1213C19.2426 22 17.8284 22 15 22H12C9.17157 22 7.75736 22 6.87868 21.1213C6 20.2426 6 16V11Z"/><path d="M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5"/></g></svg>
             <span class="copy-button__status" aria-live="polite"></span>
           </button>
@@ -220,7 +224,7 @@
   </div>
 </section>
 
-<footer>
+<footer data-en="© 2026 Kuuba/NicenDesign. All rights reserved.">
   © 2026 Kuuba/NicenDesign. Wszystkie prawa zastrzeżone.
 </footer>
 

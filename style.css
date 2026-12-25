@@ -206,3 +206,11 @@
     nav ul.is-open{display:flex;}
     nav ul a{display:block; padding:15px 20px; font-size:16px; border-top:1px solid var(--line);}
   }
+
+  /* Wybór języka */
+  nav .wrap{gap:16px;}
+  .logo{margin-right:auto;}
+  .lang-switch{display:flex; border:1px solid var(--line);}
+  .lang-switch button{font:inherit; font-size:12px; min-width:40px; height:36px; border:0; background:transparent; color:var(--muted); cursor:pointer;}
+  .lang-switch button[aria-pressed="true"]{background:var(--red-2); color:var(--ink);}
+  @media(max-width:700px){.nav-toggle{order:1;} .lang-switch button{height:42px;}}
